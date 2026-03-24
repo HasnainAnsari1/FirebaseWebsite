@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNest — Analytics</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dash-body">
+
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-store"></i><span>ShopNest</span>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fa-solid fa-box-open"></i><span>Products</span>
+      </a>
+      <a href="analytics.html" class="nav-item active">
+        <i class="fa-solid fa-chart-line"></i><span>Analytics</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <i class="fa-solid fa-gear"></i><span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-details">
+          <span class="user-email" id="sidebar-email">loading...</span>
+          <span class="user-role">Admin</span>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()" title="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </aside>
+
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h2 class="topbar-title">Analytics</h2>
+      <div class="topbar-right">
+        <span id="topbar-email" class="topbar-email">loading...</span>
+        <div class="user-avatar small" id="topbar-avatar">U</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="section-header">
+        <div>
+          <h3>Store Analytics</h3>
+          <p>Overview of your store performance from Firebase data</p>
+        </div>
+      </div>
+
+
+      <div class="stats-row" id="analytics-stats">
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <div><p class="stat-label">Total Products</p><h3 id="a-total">—</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-dollar-sign"></i></div>
+          <div><p class="stat-label">Total Value</p><h3 id="a-value">—</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+          <div><p class="stat-label">Categories</p><h3 id="a-cats">—</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-warehouse"></i></div>
+          <div><p class="stat-label">Total Stock</p><h3 id="a-stock">—</h3></div>
+        </div>
+      </div>
+
+
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h4><i class="fa-solid fa-chart-pie"></i> Products by Category</h4>
+          <div id="category-list" class="category-list">
+            <div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+          </div>
+        </div>
+
+        <div class="analytics-card">
+          <h4><i class="fa-solid fa-arrow-trend-up"></i> Top Products by Price</h4>
+          <div id="top-products" class="top-products-list">
+            <div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="analytics-card full-width">
+        <h4><i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alert <span class="badge-red" id="low-count">0</span></h4>
+        <div id="low-stock-list" class="low-stock-list">
+          <p class="no-alert">✓ All products have sufficient stock.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <div id="toast" class="toast hidden">
+    <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="guard.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>

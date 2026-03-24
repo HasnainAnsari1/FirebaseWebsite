@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNest — Settings</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dash-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-store"></i><span>ShopNest</span>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fa-solid fa-box-open"></i><span>Products</span>
+      </a>
+      <a href="analytics.html" class="nav-item">
+        <i class="fa-solid fa-chart-line"></i><span>Analytics</span>
+      </a>
+      <a href="settings.html" class="nav-item active">
+        <i class="fa-solid fa-gear"></i><span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-details">
+          <span class="user-email" id="sidebar-email">loading...</span>
+          <span class="user-role">Admin</span>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()" title="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h2 class="topbar-title">Settings</h2>
+      <div class="topbar-right">
+        <span id="topbar-email" class="topbar-email">loading...</span>
+        <div class="user-avatar small" id="topbar-avatar">U</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="section-header">
+        <div>
+          <h3>Account Settings</h3>
+          <p>Manage your account preferences and information</p>
+        </div>
+      </div>
+
+      <!-- Account Info Card -->
+      <div class="settings-card">
+        <h4><i class="fa-solid fa-user-circle"></i> Account Information</h4>
+        <div class="setting-row">
+          <span>Display Name</span>
+          <strong id="s-name">—</strong>
+        </div>
+        <div class="setting-row">
+          <span>Email Address</span>
+          <strong id="s-email">—</strong>
+        </div>
+        <div class="setting-row">
+          <span>User UID</span>
+          <strong id="s-uid" class="uid-text">—</strong>
+        </div>
+        <div class="setting-row">
+          <span>Account Status</span>
+          <span class="badge-active">✓ Active</span>
+        </div>
+        <div class="setting-row">
+          <span>Email Verified</span>
+          <span id="s-verified" class="badge-active">Checking...</span>
+        </div>
+      </div>
+
+      <!-- Change Password -->
+      <div class="settings-card">
+        <h4><i class="fa-solid fa-lock"></i> Change Password</h4>
+        <p class="settings-desc">A password reset link will be sent to your registered email address.</p>
+        <button class="btn-outline" id="reset-btn" onclick="sendPasswordReset()">
+          <i class="fa-solid fa-envelope"></i> Send Reset Email
+        </button>
+        <div id="reset-msg" class="success-msg hidden" style="margin-top:12px"></div>
+        <div id="reset-error" class="error-msg hidden" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="settings-card danger-zone">
+        <h4><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</h4>
+        <p class="settings-desc">Once you sign out, you will need your credentials to sign back in.</p>
+        <button class="btn-danger" onclick="handleLogout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden">
+    <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="guard.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

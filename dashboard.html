@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNest — Products</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dash-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-store"></i>
+        <span>ShopNest</span>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <i class="fa-solid fa-box-open"></i><span>Products</span>
+      </a>
+      <a href="analytics.html" class="nav-item">
+        <i class="fa-solid fa-chart-line"></i><span>Analytics</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <i class="fa-solid fa-gear"></i><span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-details">
+          <span class="user-email" id="sidebar-email">loading...</span>
+          <span class="user-role">Admin</span>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()" title="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h2 class="topbar-title">Products</h2>
+      <div class="topbar-right">
+        <span id="topbar-email" class="topbar-email">loading...</span>
+        <div class="user-avatar small" id="topbar-avatar">U</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="section-header">
+        <div>
+          <h3>Product Catalog</h3>
+          <p>Manage your Firebase real-time product database</p>
+        </div>
+        <button class="btn-add" onclick="openModal()">
+          <i class="fa-solid fa-plus"></i> Add Product
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <div><p class="stat-label">Total Products</p><h3 id="stat-total">0</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-tag"></i></div>
+          <div><p class="stat-label">Avg. Price</p><h3 id="stat-avg">$0</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-fire"></i></div>
+          <div><p class="stat-label">Categories</p><h3 id="stat-cats">0</h3></div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Search products..." oninput="filterProducts()"/>
+      </div>
+
+      <!-- States -->
+      <div id="products-loading" class="loading-state">
+        <i class="fa-solid fa-spinner fa-spin"></i> Loading products...
+      </div>
+      <div id="products-empty" class="empty-state hidden">
+        <i class="fa-solid fa-box-open"></i>
+        <p>No products yet. Click <strong>Add Product</strong> to get started!</p>
+      </div>
+
+      <!-- Grid -->
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </main>
+
+  <!-- ADD/EDIT PRODUCT MODAL -->
+  <div id="product-modal" class="modal-overlay hidden" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Add New Product</h3>
+        <button onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="product-form" onsubmit="handleProductSubmit(event)">
+        <input type="hidden" id="edit-product-id"/>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-tag"></i>
+              <input type="text" id="product-name" placeholder="e.g. Wireless Headphones" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-layer-group"></i>
+              <input type="text" id="product-category" placeholder="e.g. Electronics" required/>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price ($)</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-dollar-sign"></i>
+              <input type="number" id="product-price" placeholder="0.00" step="0.01" min="0" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-warehouse"></i>
+              <input type="number" id="product-stock" placeholder="0" min="0" required/>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <div class="input-wrapper textarea-wrap">
+            <i class="fa-solid fa-align-left"></i>
+            <textarea id="product-desc" placeholder="Product description..." rows="3"></textarea>
+          </div>
+        </div>
+        <div id="product-error" class="error-msg hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="product-btn">
+            <span class="btn-text">Save Product</span>
+            <span class="btn-spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden">
+    <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="guard.js"></script>
+  <script src="products.js"></script>
+</body>
+</html>
